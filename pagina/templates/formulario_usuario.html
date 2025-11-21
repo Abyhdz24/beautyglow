@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ accion }} Usuario</title>
+  
+  <style>
+    body { font-family: sans-serif; background: #fbe4ff; padding: 20px; display: flex; justify-content: center; }
+    .form-box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.2); width: 400px; }
+    h2 { text-align: center; color: #c063d7ff; }
+    form { display: flex; flex-direction: column; }
+    label { margin-top: 10px; font-weight: bold; font-size: 14px; }
+    input, select { 
+      padding: 8px; 
+      margin-top: 5px; 
+      border: 1px solid #ccc; 
+      border-radius: 5px; 
+      font-size: 14px; 
+    }
+    button { 
+      margin-top: 15px; 
+      padding: 10px; 
+      background: #c686d6; 
+      color: white; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-size: 14px;
+    }
+    button:hover { background: #a45eb5; }
+    .actions { text-align: center; margin-top: 10px; }
+    .actions a { text-decoration: none; color: #8e5f99ff; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>{{ accion }} Usuario</h2>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">{{ accion }}</button>
+    </form>
+
+    <div class="actions">
+      <a href="{% url 'listar_usuarios' %}">Volver a la lista</a>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color:red;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+  </div>
+</body>
+</html>

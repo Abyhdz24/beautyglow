@@ -1,0 +1,35 @@
+# --- ENTORNO VIRTUAL ---
+venv/
+env/
+ENV/
+
+# --- CACHÉS DE PYTHON ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- BASE DE DATOS LOCAL (NO subir) ---
+db.sqlite3
+
+# --- ARCHIVOS ESTÁTICOS GENERADOS ---
+staticfiles/
+static/
+
+# --- ARCHIVOS MEDIA (imágenes subidas, no se suben a GitHub) ---
+media/
+
+# --- ARCHIVOS SENSIBLES ---
+*.env
+.env
+
+# --- ARCHIVOS DE LOG ---
+*.log
+
+# --- CONFIGURACIÓN DE EDITORES ---
+.vscode/
+.idea/
+
+# --- ARCHIVOS TEMPORALES ---
+tmp/
+temp/

@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Compras - Beauty Glow</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f1ebf8ff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #3c0365;
+        }
+
+         .compra-historial {
+            border: 1px solid #dcb9ebff;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fff9fb;
+        }
+
+        /* Botón regresar fuera del contenedor */
+        .btn-regresar {
+            display: inline-block;
+            margin: 25px 0 0 40px;
+            text-decoration: none;
+            color: #fff;
+            background-color: #cb77f8ff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 20px;
+            width: 18px;
+             height: 22px; 
+            transition: background 0.3s ease;
+            box-shadow: 0 3px 10px rgba(60, 3, 101, 0.3);
+        }
+
+        .btn-regresar:hover {
+            background-color: #8731b6ff;
+        }
+
+        .historial-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #3c0365;
+            margin-bottom: 25px;
+        }
+
+        /* Cada compra */
+        .compra-historial {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .compra-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            border-radius: 10px;
+            background-color:  #f3dbfdff;
+        }
+
+        .compra-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #3c0365;
+        }
+
+        .btn-ticket {
+            background-color: #cb77f8ff;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-ticket:hover {
+            background-color: #8731b6ff;
+        }
+
+        .tabla-historial {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        .tabla-historial th, .tabla-historial td {
+            border: 1px solid #3c0365;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .tabla-historial th {
+            background-color: #efe0fb;
+            font-weight: bold;
+        }
+
+        .tabla-historial img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .total-compra {
+            text-align: right;
+            margin-top: 10px;
+            font-size: 16px;
+            color: #3c0365;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Botón regresar (fuera del contenedor) -->
+<a href="{% url 'carrito' %}" class="btn-regresar">←</a>
+
+<main class="historial-main">
+    <div class="historial-container">
+        <h2>Historial de Compras</h2>
+
+        {% if historial %}
+            {% for compra in historial %}
+            <div class="compra-historial">
+                <div class="compra-header">
+                    <h3>Compra #{{ compra.id }} - {{ compra.fecha|date:"d/m/Y H:i" }}</h3>
+                    <a href="{% url 'generar_ticket_pdf' compra.id %}" target="_blank" class="btn-ticket">
+                        <i class="fas fa-file-pdf"></i> Ver Ticket
+                    </a>
+                </div>
+
+                <table class="tabla-historial">
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for detalle in compra.detalles.all %}
+                        <tr>
+                            <td>
+                                {% if detalle.producto.imagen %}
+                                    <img src="{{ detalle.producto.imagen.url }}" alt="{{ detalle.producto.nombre }}">
+                                {% else %}
+                                    <img src="{% static 'img/sin_imagen.png' %}" alt="Sin imagen">
+                                {% endif %}
+                            </td>
+                            <td>{{ detalle.producto.nombre }}</td>
+                            <td>{{ detalle.cantidad }}</td>
+                            <td>${{ detalle.precio_unitario }}</td>
+                            <td>${{ detalle.subtotal }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <p class="total-compra">Total: ${{ compra.total }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align:center; color:#3c0365;">No tienes compras registradas aún.</p>
+        {% endif %}
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <p>&copy; 2025 Beauty Glow. Todos los derechos reservados.</p><br>
+        <div class="social-media">
+            <a href="https://www.facebook.com/aby.hernandez.823733/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/aby.hdz.cast/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/abyhdzcast24" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

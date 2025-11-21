@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Eliminar Usuario</title>
+
+  <style>
+    body { font-family: sans-serif; background: #fbe4ff; padding: 20px; display: flex; justify-content: center; }
+    .delete-box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.2); width: 400px; text-align: center; }
+    h2 { color: #c686d6; }
+    p { margin: 20px 0; font-size: 14px; }
+    button { 
+      padding: 10px 15px; 
+      background: #e74c3c; 
+      color: white; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-size: 14px;
+      margin-right: 10px;
+    }
+    button:hover { background: #c0392b; }
+    a { text-decoration: none; color: #c686d6; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="delete-box">
+    <h2>Eliminar Usuario</h2>
+    <p>¿Seguro que deseas eliminar a <strong>{{ usuario.username }}</strong>?</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit">Eliminar</button>
+      <a href="{% url 'listar_usuarios' %}">Cancelar</a>
+    </form>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color:red;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+  </div>
+</body>
+</html>

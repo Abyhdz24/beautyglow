@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Beauty Glow</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <img src="{% static 'imagenes/logo.jpg' %}" alt="Beauty Glow Logo" class="logo" />
+        <ul>
+            <li><a href="{% url 'index' %}">Inicio</a></li>
+            <li><a href="{% url 'labios' %}">Labios</a></li>
+            <li><a href="{% url 'ojos' %}">Ojos</a></li>
+            <li><a href="{% url 'rostro' %}">Rostro</a></li>
+            <li><a class="active" href="{% url 'carrito' %}">Carrito</a></li>
+
+            {% if user.is_authenticated %}
+            <li class="usuario-menu">
+                <i class="fas fa-user"></i>
+                <span class="nombre-usuario">Hola, {{ user.username }}</span>
+                <i class="fas fa-chevron-down"></i>
+                <ul class="submenu">
+                    <li><a href="{% url 'logout' %}">Cerrar sesión</a></li>
+                </ul>
+            </li>
+            {% else %}
+            <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>
+
+<main class="carrito-main">
+    <br>
+
+    <!-- Mensajes de Django -->
+    {% if messages %}
+    <div class="mensajes-django">
+        {% for message in messages %}
+            <div class="mensaje {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+ <div class="carrito-contenedor">
+    <h2> Tu Carrito de Compras</h2><br>
+    
+       
+        {% if items %}
+        <div class="carrito-items">
+            {% for item in items %}
+            <div class="carrito-item">
+                <img src="{{ item.producto.imagen.url }}" alt="{{ item.producto.nombre }}" class="carrito-imagen">
+                <div class="carrito-info">
+                    <h2>{{ item.producto.nombre }}</h2>
+                    <p>Precio: ${{ item.producto.precio }}</p>
+
+                    <div class="carrito-controles">
+                        <a href="{% url 'disminuir_producto' item.producto.id %}" class="btn-cantidad">−</a>
+                        <span class="cantidad">{{ item.cantidad }}</span>
+                        <a href="{% url 'aumentar_producto' item.producto.id %}" class="btn-cantidad">+</a>
+                    </div>
+
+                    <p class="subtotal">Subtotal: ${{ item.subtotal }}</p>
+                    <a href="{% url 'eliminar_producto' item.producto.id %}" class="btn-eliminar">Eliminar</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+   <div class="carrito-total">
+    <h3>Total: ${{ total }}</h3>
+
+    <!-- Botón Vaciar carrito pequeño a la derecha -->
+    <a href="{% url 'vaciar_carrito' %}" class="btn-vaciar">Vaciar carrito</a>
+
+        <!-- Botón Finalizar compra centrado -->
+        <a href="{% url 'checkout' %}" class="btn-finalizar">Finalizar compra</a>
+
+   
+
+        {% else %}
+       <center> <p class="carrito-vacio">Tu carrito está vacío</center></p>
+        {% endif %}
+    </div>
+
+    <!-- Abrir ticket PDF en otra pestaña -->
+    {% if request.GET.ticket %}
+    <script>
+    window.onload = function() {
+        const ticketId = "{{ request.GET.ticket }}";
+        if (ticketId) {
+            setTimeout(function() {
+                window.open("{% url 'generar_ticket_pdf' 0 %}".replace("0", ticketId), "_blank");
+            }, 4000); // Espera para que el mensaje de éxito se vea
+        }
+    }
+    </script>
+    {% endif %}
+
+
+<!-- Botón historial de compras grande y centrado -->
+<div class="historial-boton" style="text-align: center;">
+    <a href="{% url 'historial_compras' %}" class="btn-historial">Ver historial de compras</a>
+</div>
+
+
+
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <center><p>&copy; 2025 Beauty Glow. Todos los derechos reservados.</p></center><br>
+        <div class="social-media">
+            <a href="https://www.facebook.com/aby.hernandez.823733/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/aby.hdz.cast/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/abyhdzcast24" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

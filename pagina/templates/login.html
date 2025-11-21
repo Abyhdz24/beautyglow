@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión</title>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f6e2d7ff, #f4d2f8ff);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+    }
+
+    .login-box {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 18px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      width: 340px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .login-box:hover {
+      transform: scale(1.01);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      background: #eec3f7;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      background: #c04ce0;
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    h1 {
+      color: #d1468b;
+      margin-bottom: 20px;
+      font-family: 'Georgia', serif;
+      font-size: 26px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      text-align: left;
+      font-size: 14px;
+      color: #000000d8;
+      font-weight: 500;
+    }
+
+    input {
+      width: 94%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #d4aef2;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s ease, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: #b46ff2;
+      box-shadow: 0 0 6px rgba(181, 106, 255, 0.5);
+      outline: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, #cb77f8ff, #e78fff);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #b14de2, #df6fff);
+      transform: scale(1.03);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    p {
+      font-size: 13.5px;
+      margin-top: 15px;
+      color: #555;
+    }
+
+    a {
+      color: #b14de2;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .messages {
+      margin-top: 10px;
+      color: red;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+
+    <button class="close-btn" onclick="window.location.href='{% url 'index' %}'">✖</button>
+
+    <h1>Iniciar Sesión</h1>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <!-- 🔥 Campo necesario para regresar a la página original -->
+      <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+      <label for="username">Usuario:</label>
+      <input type="text" name="username" id="username" placeholder="Ingresa tu usuario" required>
+
+      <label for="password">Contraseña:</label>
+      <input type="password" name="password" id="password" placeholder="Ingresa tu contraseña" required>
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p>¿No tienes cuenta? <a href="{% url 'registro' %}">Regístrate aquí</a></p>
+    <p><a href="{% url 'password_reset' %}" style="color: #e91e63;">¿Olvidaste tu contraseña?</a></p>
+
+    <div class="messages">
+      {% for message in messages %}
+        {{ message }}
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Beauty Glow</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header>
+          <nav class="navbar">
+    <img src="{% static 'imagenes/logo.jpg' %}" alt="Beauty Glow Logo" class="logo" />
+    <ul>
+        <li><a class="active" href="{% url 'index' %}">Inicio</a></li>
+        <li><a href="{% url 'labios' %}">Labios</a></li>
+        <li><a href="{% url 'ojos' %}">Ojos</a></li>
+        <li><a href="{% url 'rostro' %}">Rostro</a></li>
+       
+<li><a href="{% url 'favoritos' %}">Favoritos</a></li>
+
+        <li><a href="{% url 'carrito' %}">Carrito</a></li>
+
+        {% if user.is_authenticated %}
+        <li class="usuario-menu">
+            <i class="fas fa-user"></i>
+            <span class="nombre-usuario">Hola, {{ user.username }}</span>
+            <i class="fas fa-chevron-down"></i>
+            <ul class="submenu">
+                <li><a href="{% url 'logout' %}">Cerrar sesión</a></li>
+            </ul>
+        </li>
+        {% else %}
+        <li class="submenu"><a href="{% url 'login' %}">Iniciar sesión</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+    </header>
+
+    <!-- Carrusel -->
+    <div class="carousel">
+        <div class="slides">
+            <div class="slide"><img src="{% static 'imagenes/carrusel2.jpg' %}" alt="Imagen 1" /></div>
+            <div class="slide"><img src="{% static 'imagenes/carrusel3.jpg' %}" alt="Imagen 2" /></div>
+            <div class="slide"><img src="{% static 'imagenes/carrusel4.jpg' %}" alt="Imagen 3" /></div>
+            <div class="slide"><img src="{% static 'imagenes/carrusel.jpg' %}" alt="Imagen 4" /></div>
+        </div>
+    </div>
+
+    <!-- JS del carrusel -->
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <!-- Main content -->
+    <main class="contenido-principal">
+        <!-- Cuadro de bienvenida -->
+        <div class="cuadro-bienvenida">
+            <center><h1>Beauty Glow</h1></center>
+
+            <div class="image-text-container">
+                <img src="{% static 'imagenes/maquillaje.png' %}" alt="imagen" />
+                <p>
+                    Bienvenido a <strong>BEAUTY GLOW by Aby Hdz</strong>, tu página web de cosméticos favorita donde puedes encontrar tus productos favoritos.
+                    <br><br>
+                    Beauty Glow es más que solo cosméticos, es un estilo de vida, una experiencia que te acompañará cada día para hacerte sentir hermosa por dentro y por fuera.
+                    <br><br>
+                    ¡Explora nuestra tienda y encuentra lo que tu belleza merece!
+                </p>
+            </div>
+        </div>
+
+        <!-- Imagen contenedor grande -->
+        <div class="imagen-contenedor">
+            <img src="{% static 'imagenes/imgindex.png' %}" alt="imagen labios" />
+        </div>
+
+        <center><h2>PRÓXIMAMENTE: SKINCARE</h2></center>
+
+        <div class="imagen-contenedor">
+            <img src="{% static 'imagenes/Skincare.png' %}" alt="imagen skincare" />
+        </div>
+{% if user.is_authenticated %}
+  {% if user.is_staff %}
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="{% url 'listar_usuarios' %}" 
+         style="background-color: #c686d6; color: white; padding: 10px 20px; 
+                text-decoration: none; border-radius: 8px; font-weight: bold;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+                transition: background-color 0.3s ease;"
+         onmouseover="this.style.backgroundColor='#a35abf'"
+         onmouseout="this.style.backgroundColor='#c686d6'">
+         Administrar Usuarios
+      </a>
+    </div>
+  {% endif %}
+{% endif %}
+
+<br>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+           <center><p>&copy; 2025 Beauty Glow. Todos los derechos reservados.</p></center>
+            <br><div class="social-media">
+                <a href="https://www.facebook.com/aby.hernandez.823733/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/aby.hdz.cast/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/abyhdzcast24" target="_blank"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Usuarios</title>
+  <style>
+    body { font-family: sans-serif; background: #fbe4ff; padding: 20px; }
+    
+   
+    h2 { 
+        text-align: center; 
+        color: #790097ff; 
+        margin-bottom: 20px;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    th { background: #c686d6; color: white; }
+    tr:nth-child(even) { background: #f2f2f2; }
+
+    a.button { 
+      padding: 5px 10px; 
+      background: #c686d6; 
+      color: white; 
+      text-decoration: none; 
+      border-radius: 5px; 
+      margin: 2px;
+    }
+    a.button:hover { background: #a45eb5; }
+
+    .top-actions { margin-bottom: 10px; text-align: right; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="{% url 'index' %}" class="button">←</a> 
+    </div>
+
+  <h2>Lista de Usuarios</h2>
+
+  <div class="top-actions">
+    <a href="{% url 'crear_usuario' %}" class="button">Crear Usuario</a>
+    <a href="{% url 'logout' %}" class="button">Cerrar Sesión</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Usuario</th>
+        <th>Email</th>
+        <th>Admin</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for usuario in usuarios %}
+        <tr>
+          <td>{{ usuario.username }}</td>
+          <td>{{ usuario.email }}</td>
+          <td>{% if usuario.is_staff %}Sí{% else %}No{% endif %}</td>
+          <td>{% if usuario.is_active %}Sí{% else %}No{% endif %}</td>
+          <td>
+            <a href="{% url 'actualizar_usuario' usuario.pk %}" class="button">Editar</a>
+            <a href="{% url 'eliminar_usuario' usuario.pk %}" class="button">Eliminar</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5">No hay usuarios registrados.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
